@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">📚</div>
+                <h1 class="app-title">Smart Study Planner</h1>
+            </div>
+            <div class="header-stats">
+                <div class="current-time" id="currentTime"></div>
+                <div class="quick-stats">
+                    <span class="stat-item">
+                        <span class="stat-number" id="tasksToday">0</span>
+                        <span class="stat-label">Tasks Today</span>
+                    </span>
+                    <span class="stat-item">
+                        <span class="stat-number" id="completionRate">0%</span>
+                        <span class="stat-label">Completion</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="dashboard">
+            <span class="nav-icon">🏠</span>
+            Dashboard
+        </button>
+        <button class="nav-tab" data-tab="tasks">
+            <span class="nav-icon">📋</span>
+            Tasks
+        </button>
+        <button class="nav-tab" data-tab="calendar">
+            <span class="nav-icon">📅</span>
+            Calendar
+        </button>
+        <button class="nav-tab" data-tab="goals">
+            <span class="nav-icon">🎯</span>
+            Goals
+        </button>
+        <button class="nav-tab" data-tab="timeline">
+            <span class="nav-icon">⏱️</span>
+            Timeline
+        </button>
+        <button class="nav-tab" data-tab="analytics">
+            <span class="nav-icon">📊</span>
+            Analytics
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        <!-- Dashboard Tab -->
+        <div class="tab-content active" id="dashboard">
+            <div class="dashboard-grid">
+                <!-- Today's Overview -->
+                <div class="dashboard-card">
+                    <h3>Today's Overview</h3>
+                    <div class="today-stats">
+                        <div class="stat-circle">
+                            <div class="circle-progress" data-progress="75">
+                                <span class="progress-text">75%</span>
+                            </div>
+                            <p>Daily Progress</p>
+                        </div>
+                        <div class="today-tasks">
+                            <div class="task-summary">
+                                <span class="count" id="todayTaskCount">3</span>
+                                <span class="label">Tasks Due</span>
+                            </div>
+                            <div class="task-summary">
+                                <span class="count" id="studyHours">4.5</span>
+                                <span class="label">Study Hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Add Task -->
+                <div class="dashboard-card">
+                    <h3>Quick Add Task</h3>
+                    <form class="quick-add-form" id="quickAddForm">
+                        <input type="text" placeholder="Task title..." id="quickTaskTitle" required>
+                        <select id="quickTaskCategory">
+                            <option value="Assignment">Assignment</option>
+                            <option value="Exam">Exam</option>
+                            <option value="Reading">Reading</option>
+                            <option value="Project">Project</option>
+                        </select>
+                        <button type="submit" class="add-btn">Add Task</button>
+                    </form>
+                </div>
+
+                <!-- Upcoming Deadlines -->
+                <div class="dashboard-card">
+                    <h3>Upcoming Deadlines</h3>
+                    <div class="deadlines-list" id="upcomingDeadlines">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Study Streak -->
+                <div class="dashboard-card">
+                    <h3>Study Streak</h3>
+                    <div class="streak-display">
+                        <div class="streak-number" id="currentStreak">7</div>
+                        <p>Days in a row</p>
+                        <div class="streak-fire">🔥</div>
+                        <p class="best-streak">Best: <span id="bestStreak">12</span> days</p>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-card full-width">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tasks Tab -->
+        <div class="tab-content" id="tasks">
+            <div class="tasks-header">
+                <h2>Task Management</h2>
+                <button class="primary-btn" id="addTaskBtn">+ Add New Task</button>
+            </div>
+            
+            <div class="tasks-filters">
+                <div class="filter-group">
+                    <label>Filter by:</label>
+                    <select id="taskFilter">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Reading">Reading</option>
+                        <option value="Project">Project</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <input type="text" placeholder="Search tasks..." id="taskSearch">
+                </div>
+            </div>
+
+            <div class="tasks-list" id="tasksList">
+                <!-- Tasks will be populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div class="tab-content" id="calendar">
+            <div class="calendar-header">
+                <h2>Study Calendar</h2>
+                <div class="calendar-controls">
+                    <button class="calendar-nav" id="prevMonth">‹</button>
+                    <span class="calendar-title" id="calendarTitle"></span>
+                    <button class="calendar-nav" id="nextMonth">›</button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar will be generated dynamically -->
+            </div>
+        </div>
+
+        <!-- Goals Tab -->
+        <div class="tab-content" id="goals">
+            <div class="goals-header">
+                <h2>Study Goals</h2>
+                <button class="primary-btn" id="addGoalBtn">+ Add New Goal</button>
+            </div>
+            <div class="goals-list" id="goalsList">
+                <!-- Goals will be populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Timeline Tab -->
+        <div class="tab-content" id="timeline">
+            <div class="timeline-header">
+                <h2>Academic Timeline</h2>
+                <div class="timeline-filters">
+                    <button class="timeline-filter active" data-period="week">This Week</button>
+                    <button class="timeline-filter" data-period="month">This Month</button>
+                    <button class="timeline-filter" data-period="semester">This Semester</button>
+                </div>
+            </div>
+            <div class="timeline-container" id="timelineContainer">
+                <!-- Timeline will be populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div class="tab-content" id="analytics">
+            <div class="analytics-header">
+                <h2>Study Analytics</h2>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Weekly Progress</h3>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Task Categories</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Study Hours</h3>
+                    <canvas id="hoursChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Productivity Metrics</h3>
+                    <div class="metrics-list">
+                        <div class="metric-item">
+                            <span class="metric-label">Average Daily Study:</span>
+                            <span class="metric-value" id="avgDailyStudy">3.2 hours</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Tasks Completed:</span>
+                            <span class="metric-value" id="tasksCompleted">24</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Success Rate:</span>
+                            <span class="metric-value" id="successRate">87%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Current Streak:</span>
+                            <span class="metric-value" id="currentStreakAnalytics">7 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="taskModalTitle">Add New Task</h3>
+                <button class="modal-close" id="closeTaskModal">×</button>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">Task Title *</label>
+                    <input type="text" id="taskTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskDueDate">Due Date *</label>
+                        <input type="date" id="taskDueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskCategory">Category *</label>
+                        <select id="taskCategory" required>
+                            <option value="Assignment">Assignment</option>
+                            <option value="Exam">Exam</option>
+                            <option value="Reading">Reading</option>
+                            <option value="Project">Project</option>
+                            <option value="Research">Research</option>
+                            <option value="Presentation">Presentation</option>
+                            <option value="Lab Work">Lab Work</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskEstimatedTime">Estimated Time (hours)</label>
+                        <input type="number" id="taskEstimatedTime" min="0.5" step="0.5">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="cancelTaskForm">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Goal Modal -->
+    <div class="modal" id="goalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="goalModalTitle">Add New Goal</h3>
+                <button class="modal-close" id="closeGoalModal">×</button>
+            </div>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label for="goalTitle">Goal Title *</label>
+                    <input type="text" id="goalTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalDescription">Description</label>
+                    <textarea id="goalDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="goalTargetDate">Target Date *</label>
+                    <input type="date" id="goalTargetDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalMilestones">Milestones (one per line)</label>
+                    <textarea id="goalMilestones" rows="4" placeholder="Complete research phase&#10;Write first draft&#10;Review and edit&#10;Submit final version"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="cancelGoalForm">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
